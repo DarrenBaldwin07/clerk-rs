@@ -48,7 +48,7 @@ futures-util = "0.3.28"
 tokio = { version = "^1.46", features = ["fs"] }
 tokio-util = { version = "^0.7", features = ["codec"] }
 actix-rt = { version = "2.10.0", optional = true }
-actix-web = { version = "4.9.0", optional = true }
+actix-web = { version = "4.9.0", default-features = false, features = ["cookies"], optional = true }
 axum = { version = "^0.8", optional = true }
 rocket = { version = "0.5.0", optional = true }
 axum-extra = { version = "^0.10", features = ["cookie"], optional = true }
@@ -64,6 +64,7 @@ default-features = false
 features = ["json", "multipart", "stream", "query", "form"]
 
 [dev-dependencies]
+actix-web = { version = "4.9.0", default-features = false, features = ["macros"] }
 base64 = "0.22.1"
 mockito = "1.4.0"
 rand = "0.8.5"
